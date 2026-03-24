@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NBA Criterion 6 - Faculty Contribution</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-bar {
+            background: #4a6fb3;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            padding: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        h3 {
+            font-size: 16px;
+            margin-top: 25px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        h4 {
+            font-size: 14px;
+            margin-top: 20px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .note {
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 15px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .blueText {
+            color: #2c5aa0;
+            font-style: italic;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 7px 8px;
+            vertical-align: middle;
+            word-wrap: break-word;
+        }
+
+        th {
+            background: #d5c99a;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .year-header {
+            background: #fff9c4;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .summary-row {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .total-row {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        input {
+            width: 100%;
+            padding: 4px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 12px;
+        }
+
+        .action-area {
+            margin-top: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 7px 14px;
+            cursor: pointer;
+            background: #4a6fb3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #345491;
+        }
+
+        .note-box {
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 12px;
+            border: 1px solid #000;
+            padding: 10px 14px;
+        }
+
+        .points-list {
+            font-size: 13px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            padding-left: 5px;
+            list-style-type: none;
+        }
+
+        .points-list li::before {
+            content: "❖ ";
+        }
+
+        hr.section-divider {
+            margin: 30px 0;
+            border: 0;
+            border-top: 1px solid #aaa;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 4px;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        .remove-btn:hover {
+            color: #c0392b;
+        }
+
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            th,
+            td {
+                font-size: 11px;
+                padding: 5px;
+            }
+
+            .action-area {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 15mm 15mm;
+            }
+
+            body {
+                background: white !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                color: black !important;
+            }
+
+            .container {
+                box-shadow: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+                border: none !important;
+            }
+
+            button,
+            .action-area,
+            #pdf-button,
+            #reset-btn,
+            .remove-btn {
+                display: none !important;
+            }
+
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+
+            th,
+            td {
+                word-wrap: break-word !important;
+                border: 1px solid black !important;
+            }
+
+            tr {
+                page-break-inside: avoid !important;
+                page-break-after: auto !important;
+            }
+
+            thead {
+                display: table-header-group !important;
+            }
+
+            tfoot {
+                display: table-row-group !important;
+            }
+
+            h2,
+            h3,
+            h4,
+            .note,
+            .blueText {
+                page-break-after: avoid !important;
+            }
+
+            .print-value {
+                display: inline-block !important;
+                width: 100% !important;
+                word-wrap: break-word !important;
+                white-space: pre-wrap !important;
+                font-size: 12px !important;
+                padding: 4px !important;
+                box-sizing: border-box !important;
+                min-height: 24px !important;
+                /* height matching input */
+            }
+
+            input {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header-bar">NATIONAL BOARD OF ACCREDITATION</div>
+        <div
+            style="float: right; margin-top: -42px; margin-right: 15px; display: flex; gap: 8px; position: relative; z-index: 10;">
+            <button id="reset-btn" onclick="resetData()"
+                style="padding: 5px 10px; background: #e74c3c; color: white; font-weight: bold; border: 1px solid white; cursor: pointer;">Reset
+                Form</button>
+            <button id="pdf-button" onclick="downloadPDF()"
+                style="padding: 5px 10px; background: white; color: #4a6fb3; font-weight: bold; border: 1px solid white; cursor: pointer;">Download
+                PDF</button>
+        </div>
+
+        <h2>Criterion 6: Faculty Contribution (120)</h2>
+        <span class="note">Here, Department Information Alone needs to be added</span>
+
+        <!-- ===================== 6.1 ===================== -->
+        <h3>6.1. Professional Development Activities (60)</h3>
+
+        <!-- 6.1.1 -->
+        <h3>6.1.1. Memberships in Profession Societies at National/International Levels (05)</h3>
+        <span class="blueText">(Provide details of faculty members, who have active recognized professional memberships
+            and their positions and contributions to professional societies during the assessment period.)</span>
+
+        <h4>Table No. 6.1.1.1: List of faculty members and their memberships.</h4>
+        <div class="table-wrapper">
+            <table id="membershipTable">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Name of the Faculty</th>
+                        <th>Name of the Professional Society /Body at National and International Level</th>
+                        <th>Name of the Grade/ Level/Position</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addRow('membershipTable', 4)">Add Row</button>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.1.2 -->
+        <h3>6.1.2. Faculty as Resource Persons or Participants in STTPs/FDPs (15)</h3>
+
+        <!-- 6.1.2.1 -->
+        <h3>6.1.2.1. &nbsp; Faculty as Resource Persons in STTPs/FDPs (05)</h3>
+        <span class="blueText">(Provide details of the faculty involved as resource persons in STTP/FDP events during
+            the assessment period.)</span>
+
+        <h4>Table No. 6.1.2.1.1: List of faculty members as resource person in STTP/FDP events.</h4>
+        <div class="table-wrapper">
+            <table id="resourceTable">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Name of the Faculty as Resource Person</th>
+                        <th>Name of the STTP/FDP</th>
+                        <th>Date</th>
+                        <th>Location</th>
+                        <th>Organized by</th>
+                    </tr>
+                </thead>
+                <tbody id="res_caym1">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm1</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody id="res_caym2">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm2</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody id="res_caym3">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm3</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addYearRow('res_caym1', 6)">Add to CAYm1</button>
+            <button onclick="addYearRow('res_caym2', 6)">Add to CAYm2</button>
+            <button onclick="addYearRow('res_caym3', 6)">Add to CAYm3</button>
+        </div>
+
+        <!-- 6.1.2.2 -->
+        <h3>6.1.2.2. Faculty Members' Participation in STTPs/FDPs (10)</h3>
+        <span class="blueText">(Provide details of faculty participated in STTP/FDP events during the assessment period
+            with special reference to the faculty competency for the program under consideration for accreditation.
+            Please do not give duplicate data from the section 6.1.3.)</span>
+
+        <ul class="points-list">
+            <li>A Faculty scores maximum five points for participation</li>
+            <li>Participation in 2 to 5 days Faculty/ Faculty development program: 3 Points</li>
+            <li>Participation in &gt;5 days Faculty/ Faculty development program: 5 points.</li>
+        </ul>
+
+        <h4>Table No. 6.1.2.2.1: List of faculty members participated in STTP/FDP events.</h4>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2" style="width:50px;">S.N.</th>
+                        <th rowspan="2">Name of the Faculty as Resource Person or Participant</th>
+                        <th colspan="3">Max. 5 per Faculty</th>
+                    </tr>
+                    <tr>
+                        <th>CAYm1</th>
+                        <th>CAYm2</th>
+                        <th>CAYm3</th>
+                    </tr>
+                </thead>
+                <tbody id="participation_body">
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="number" class="pts1" oninput="calculateAP()"></td>
+                        <td><input type="number" class="pts2" oninput="calculateAP()"></td>
+                        <td><input type="number" class="pts3" oninput="calculateAP()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr style="font-weight:bold;">
+                        <td colspan="2" class="left">Sum</td>
+                        <td><input type="number" id="sum1" readonly></td>
+                        <td><input type="number" id="sum2" readonly></td>
+                        <td><input type="number" id="sum3" readonly></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="left">RF=Number of faculty required to comply with the 20:1
+                            student-faculty ratio in the Department alone, as per section 5.1 of SAR (FF=DS/20).</td>
+                        <td><input type="number" id="rf1" placeholder="RF_1" oninput="calculateAP()"></td>
+                        <td><input type="number" id="rf2" placeholder="RF_2" oninput="calculateAP()"></td>
+                        <td><input type="number" id="rf3" placeholder="RF_3" oninput="calculateAP()"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="left">Assessment Points (AP)= 2* (Sum/(0.5* RF)) (Points limited to 10
+                            per assessment year)</td>
+                        <td><input type="number" id="ap1" placeholder="AP_1" readonly></td>
+                        <td><input type="number" id="ap2" placeholder="AP_2" readonly></td>
+                        <td><input type="number" id="ap3" placeholder="AP_3" readonly></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="left">Average assessment points over 3 years= ((AP_1+AP_2+AP_3)/3) (Marks
+                            limited to 10 over the assessment period)</td>
+                        <td colspan="3" class="center" style="font-weight:bold;"><span id="avg_ap">0.00</span></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addParticipationRow()">Add Faculty</button>
+        </div>
+
+        <div class="note-box">
+            <strong>Note:</strong><br>
+            1. We need to consider all students (DS) in the department alone to determine the RF value (Number of
+            faculty required to comply with the 20:1 student-faculty ratio in the Department).<br>
+            2. Faculty members who participated in the FDP/STP programs at the parent institute will not be counted.
+            Only participation in external programs will be considered.
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.1.3 -->
+        <h3>6.1.3. Faculty Certification of MOOCs through SWAYAM, etc. (10)</h3>
+        <span class="blueText">(Provide details of faculty members, who have obtained MOOCs (Massive Open Online
+            Courses) certification through platforms like SWAYAM/SWAYM PLUS/NPTEL and other approved programs during the
+            assessment period.)</span>
+
+        <h4>Table No. 6.1.3.1: List of faculty members obtained certification of MOOCs for the past 3 years.</h4>
+        <div class="table-wrapper">
+            <table id="moocTable">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Name of the Faculty</th>
+                        <th>Name of Course Passed</th>
+                        <th>Course Offered by (agency)</th>
+                        <th>Grade obtained if any</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addRow('moocTable', 5)">Add Row</button>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.1.4 -->
+        <h3>6.1.4. FDP/STTP Organized by the Department (10)</h3>
+        <span class="blueText">(Provide details of the number of faculty development programs and short-term training
+            programs organized by the department individually or in collaboration with other departments over the past 3
+            years.)</span>
+
+        <ul class="points-list">
+            <li>The minimum duration of FDP/STTP is 5 days.</li>
+            <li>2 points per FDP/STTP, with a maximum of 4 marks per assessment year and a total maximum of 10 marks
+            </li>
+        </ul>
+
+        <h4>Table No. 6.1.4.1: List of FDPs/STPs organized by Department for the past 3 years.</h4>
+        <div class="table-wrapper">
+            <table id="fdpOrganizedTable">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Name of the Program</th>
+                        <th>Date of the Program</th>
+                        <th>Duration of the Program</th>
+                        <th>Name of the Speaker &amp; Designation and Organization</th>
+                        <th>No. of People Attended</th>
+                    </tr>
+                </thead>
+                <tbody id="fdp_caym1">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm1</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody id="fdp_caym2">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm2</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody id="fdp_caym3">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm3</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addYearRow('fdp_caym1', 6)">Add to CAYm1</button>
+            <button onclick="addYearRow('fdp_caym2', 6)">Add to CAYm2</button>
+            <button onclick="addYearRow('fdp_caym3', 6)">Add to CAYm3</button>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.1.5 -->
+        <h3>6.1.5. Faculty Support in Student Innovative Projects (10)</h3>
+        <span class="blueText">(Provide details of faculty support as a mentor, facilitator, etc. in student innovation
+            projects in various events like hackathons, codeathons, ideathons, open research, etc.)</span>
+
+        <h4>Table No. 6.1.5.1: List of faculty members involved in student innovative projects.</h4>
+        <div class="table-wrapper">
+            <table id="studentProjectTable">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Name of the Faculty</th>
+                        <th>Name of the Project/ Initiative/ Event</th>
+                        <th>Date of Event</th>
+                        <th>Place of Event</th>
+                        <th>Website Link if any</th>
+                    </tr>
+                </thead>
+                <tbody id="proj_caym1">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm1</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody id="proj_caym2">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm2</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody id="proj_caym3">
+                    <tr class="year-header">
+                        <td colspan="6">CAYm3</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addYearRow('proj_caym1', 6)">Add to CAYm1</button>
+            <button onclick="addYearRow('proj_caym2', 6)">Add to CAYm2</button>
+            <button onclick="addYearRow('proj_caym3', 6)">Add to CAYm3</button>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.1.6 -->
+        <h3>6.1.6. Faculty Internship/Training/Collaboration with Industry (10)</h3>
+        <span class="blueText">(Provide details of faculty members who have undergone internships or training in
+            industry and research organizations, or a list of faculty members who are actively collaborating with
+            industry.</span>
+        <span class="blueText">The outcomes of internships, training, and collaborations including the number of
+            programs organized for students and faculty members, the development of working models and prototypes, the
+            publication of joint research papers, the number of funded projects received, etc. for the assessment
+            period.)</span>
+
+        <h4>Table No. 6.1.6.1: Faculty internship/training/collaboration details.</h4>
+        <div class="table-wrapper">
+            <table id="industryCollabTable">
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Name of the Faculty</th>
+                        <th>Name of the Internship/ Training/ Collaboration</th>
+                        <th>Name of the Company &amp; Place</th>
+                        <th>Duration</th>
+                        <th>Outcomes of Internship/ Training/ Collaboration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                        <td><input type="text" placeholder="❖"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addRow('industryCollabTable', 6)">Add Row</button>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- ===================== 6.2 ===================== -->
+        <h3 style="font-size:18px;">6.2. Research and Development Activities (60)</h3>
+
+        <!-- 6.2.1 -->
+        <h3>6.2.1. Academic Research (10)</h3>
+        <span class="blueText">(Provide details of compiled list including research papers, available online or in
+            hard-copy, from reputable publishers and should be list of Scopus/WoS. Only papers with the faculty member's
+            affiliation aligned with the current institution are considered. Each entry in the comprehensive list
+            includes details such as DOI, publisher, and month/year of publication.)</span>
+
+        <h4>Table No. 6.2.1.1: Faculty publication details.</h4>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:50px;">S.N.</th>
+                        <th>Item</th>
+                        <th>CAYm1</th>
+                        <th>CAYm2</th>
+                        <th>CAYm3</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center">1</td>
+                        <td>No. of peer reviewed journal papers published</td>
+                        <td><input type="number"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">2</td>
+                        <td>No. of peer reviewed conference papers published</td>
+                        <td><input type="number"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">3</td>
+                        <td>No. of books/book chapters published</td>
+                        <td><input type="number"></td>
+                        <td><input type="number"></td>
+                        <td><input type="number"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.2.2 -->
+        <h3>6.2.2. Development Activities (10)</h3>
+        <span class="blueText">(Provide details of patents granted/published, working models, and prototypes developed
+            by faculty members in the last 3 years.)</span>
+
+        <hr class="section-divider">
+
+        <!-- 6.2.3 -->
+        <h3>6.2.3. Sponsored Research Project (15)</h3>
+        <span class="blueText">(Provide details of funded research projects from the external sources including
+            Corporate Social Responsibility (CSR). List includes Principal Investigator (PI), Co-PI name, name of the
+            dept where project is sanctioned, project title, funding agency, sanctioned amount, duration and sanctioned
+            year. Also, provide the cumulative funding amount received during CAYm1, CAYm2, and CAYm3. Please do not
+            give duplicate data from the sections 6.2.4 and 6.2.5.)</span>
+
+        <ul class="points-list">
+            <li>Amount &ge; 15 Lacs – 15 Marks</li>
+            <li>Amount &ge; 12 Lacs and &lt; 15 lacs – 12 Marks</li>
+            <li>Amount &ge; 9 Lacs and &lt; 12 lacs – 9 Marks</li>
+            <li>Amount &ge; 6 Lacs and &lt; 9 lacs – 6 Marks</li>
+            <li>Amount &ge; 3 Lacs and &lt; 6 lacs – 3 Marks</li>
+            <li>Amount &ge; 1 Lacs and &lt; 3 lacs – 1 Mark</li>
+            <li>Amount &lt; 1 Lac – 0 Mark.</li>
+        </ul>
+
+        <h4>Table No. 6.2.3.1: List of sponsored research projects received from external agencies.</h4>
+        <div class="table-wrapper">
+            <table id="sponsoredProjectsTable">
+                <thead>
+                    <tr>
+                        <th style="width:40px;">S.N.</th>
+                        <th>PI name</th>
+                        <th>Co-PI names if any</th>
+                        <th>Name of the Dept., where project is sanctioned</th>
+                        <th>Project title*</th>
+                        <th>Name of the Funding agency</th>
+                        <th>Duration of the project</th>
+                        <th>Amount (Lacs)</th>
+                    </tr>
+                </thead>
+                <tbody id="src_caym1">
+                    <tr class="year-header">
+                        <td colspan="8">CAYm1</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="amt-caym1" oninput="calculateSRTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="7" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="sum_caym1" readonly></td>
+                    </tr>
+                </tbody>
+                <tbody id="src_caym2">
+                    <tr class="year-header">
+                        <td colspan="8">CAYm2</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="amt-caym2" oninput="calculateSRTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">...</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="7" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="sum_caym2" readonly></td>
+                    </tr>
+                </tbody>
+                <tbody id="src_caym3">
+                    <tr class="year-header">
+                        <td colspan="8">CAYm3</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="amt-caym3" oninput="calculateSRTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="7" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="sum_caym3" readonly></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="7"><strong>Total Amount (Lacs) Received for the Past 3 Years</strong></td>
+                        <td><input type="text" id="sr_grand_total" readonly style="font-weight:bold;"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addProjectRow('src_caym1', 'amt-caym1', 'calculateSRTotal')">Add to CAYm1</button>
+            <button onclick="addProjectRow('src_caym2', 'amt-caym2', 'calculateSRTotal')">Add to CAYm2</button>
+            <button onclick="addProjectRow('src_caym3', 'amt-caym3', 'calculateSRTotal')">Add to CAYm3</button>
+        </div>
+
+        <div class="note-box">
+            <strong>Note*:</strong><br>
+            ❖ Only sponsored research projects will be considered. Infrastructure-based projects will not be considered
+            here.
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.2.4 -->
+        <h3>6.2.4. Consultancy Work (15)</h3>
+        <span class="blueText">(Provide details of consultancy projects from the external sources. List includes
+            Principal Investigator (PI), Co-PI name, name of the dept where project is sanctioned, project title,
+            funding agency, sanctioned amount, duration and sanctioned year. Also, provide the cumulative funding amount
+            received during CAYm1, CAYm2, and CAYm3. Please do not give duplicate data from the sections 6.2.3 and
+            6.2.5.)</span>
+
+        <ul class="points-list">
+            <li>Amount &ge; 15 Lacs – 15 Marks</li>
+            <li>Amount &ge; 12 Lacs and &lt; 15 lacs – 12 Marks</li>
+            <li>Amount &ge; 9 Lacs and &lt; 12 lacs – 9 Marks</li>
+            <li>Amount &ge; 6 Lacs and &lt; 9 lacs – 6 Marks</li>
+            <li>Amount &ge; 3 Lacs and &lt; 6 lacs – 3 Marks</li>
+            <li>Amount &ge; 1 Lacs and &lt; 3 lacs – 1 Mark</li>
+            <li>Amount &lt; 1 Lac – 0 Mark.</li>
+        </ul>
+
+        <h4>Table No. 6.2.4.1: List of consultancy projects received from external agencies.</h4>
+        <div class="table-wrapper">
+            <table id="consultancyTable">
+                <thead>
+                    <tr>
+                        <th style="width:40px;">S.N.</th>
+                        <th>PI name</th>
+                        <th>Co-PI names if any</th>
+                        <th>Name of the Dept., where project is sanctioned</th>
+                        <th>Project title*</th>
+                        <th>Name of the Funding agency</th>
+                        <th>Duration of the project</th>
+                        <th>Amount (Lacs)</th>
+                    </tr>
+                </thead>
+                <tbody id="con_caym1">
+                    <tr class="year-header">
+                        <td colspan="8">CAYm1</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="amt-con-1" oninput="calculateConTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="7" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="sum_con_1" readonly></td>
+                    </tr>
+                </tbody>
+                <tbody id="con_caym2">
+                    <tr class="year-header">
+                        <td colspan="8">CAYm2</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="amt-con-2" oninput="calculateConTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">...</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="7" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="sum_con_2" readonly></td>
+                    </tr>
+                </tbody>
+                <tbody id="con_caym3">
+                    <tr class="year-header">
+                        <td colspan="8">CAYm3</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="amt-con-3" oninput="calculateConTotal()"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="7" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="sum_con_3" readonly></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="7"><strong>Total amount (Lacs) received for the past 3 years</strong></td>
+                        <td><input type="text" id="con_grand_total" readonly style="font-weight:bold;"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addConRow('con_caym1', 'amt-con-1')">Add to CAYm1</button>
+            <button onclick="addConRow('con_caym2', 'amt-con-2')">Add to CAYm2</button>
+            <button onclick="addConRow('con_caym3', 'amt-con-3')">Add to CAYm3</button>
+        </div>
+
+        <div class="note-box">
+            <strong>Note*:</strong><br>
+            ❖ Only consultancy projects will be considered. Infrastructure-based projects will not be considered here.
+        </div>
+
+        <hr class="section-divider">
+
+        <!-- 6.2.5 -->
+        <h3>6.2.5. Institution Seed Money or Internal Research Grant to its Faculty for Research Work (10)</h3>
+        <span class="blueText">(Provide details of faculty members received Institution seed money grants to its faculty
+            for research work. Also, provide the cumulative funding amount received and utilized during CAYm1, CAYm2,
+            and CAYm3. Please do not give duplicate data from the sections 6.2.3 and 6.2.4. The outcomes of the project
+            are no. of publications, no. of working models/prototypes, no. of Ph.D. students graduated, no. of M.E
+            students graduated, amount generated, etc.)</span>
+
+        <p style="font-size:13px; font-weight:bold; margin-bottom:5px;">Amount received (6 marks)</p>
+        <ul class="points-list">
+            <li>Amount &ge; 6 Lacs – 6 Marks</li>
+            <li>Amount &ge; 4 Lacs and &lt; 6 lacs – 4 Marks</li>
+            <li>Amount &ge; 2 Lacs and &lt; 4 lacs – 2 Mark</li>
+            <li>Amount &lt; 1 Lac – 0 Mark.</li>
+        </ul>
+        <p style="font-size:13px; font-weight:bold; margin-bottom:10px;">Amount utilized (4 marks).</p>
+
+        <h4>Table No. 6.2.5.1: List of faculty members received seed money or internal research grant from the
+            Institution.</h4>
+        <div class="table-wrapper">
+            <table id="seedMoneyTable">
+                <thead>
+                    <tr>
+                        <th style="width:40px;">S.N.</th>
+                        <th>Faculty name</th>
+                        <th>Project title/ Support Activity for</th>
+                        <th>Duration</th>
+                        <th>Amount (Lacs)</th>
+                        <th>Amount Utilized (Lacs)</th>
+                        <th>Outcomes of the project</th>
+                    </tr>
+                </thead>
+                <tbody id="seed_caym1">
+                    <tr class="year-header">
+                        <td colspan="7">CAYm1</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="seed-amt-1" oninput="calculateSeedTotal()"></td>
+                        <td><input type="number" step="0.01" class="seed-util-1" oninput="calculateSeedTotal()"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="4" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="seed_sum_amt_1" readonly></td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tbody>
+                <tbody id="seed_caym2">
+                    <tr class="year-header">
+                        <td colspan="7">CAYm2</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="seed-amt-2" oninput="calculateSeedTotal()"></td>
+                        <td><input type="number" step="0.01" class="seed-util-2" oninput="calculateSeedTotal()"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="4" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="seed_sum_amt_2" readonly></td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tbody>
+                <tbody id="seed_caym3">
+                    <tr class="year-header">
+                        <td colspan="7">CAYm3</td>
+                    </tr>
+                    <tr>
+                        <td class="center">1</td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td><input type="number" step="0.01" class="seed-amt-3" oninput="calculateSeedTotal()"></td>
+                        <td><input type="number" step="0.01" class="seed-util-3" oninput="calculateSeedTotal()"></td>
+                        <td><input type="text"></td>
+                    </tr>
+                    <tr>
+                        <td class="center">..</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+                <tbody>
+                    <tr class="summary-row">
+                        <td colspan="4" class="right">Amount received (Rs.)</td>
+                        <td><input type="text" id="seed_sum_amt_3" readonly></td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr class="total-row">
+                        <td colspan="4"><strong>Total amount (Lacs) received for the past 3 years</strong></td>
+                        <td><input type="text" id="seed_grand_total" readonly style="font-weight:bold;"></td>
+                        <td colspan="2"></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="action-area">
+            <button onclick="addSeedRow('seed_caym1', 1)">Add to CAYm1</button>
+            <button onclick="addSeedRow('seed_caym2', 2)">Add to CAYm2</button>
+            <button onclick="addSeedRow('seed_caym3', 3)">Add to CAYm3</button>
+        </div>
+
+    </div><!-- end .container -->
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDezBlQYy7v5VqyeIXU8V8AalwFSF-qw3w",
+            authDomain: "nba-form-10734.firebaseapp.com",
+            databaseURL: "https://nba-form-10734-default-rtdb.firebaseio.com/",
+            projectId: "nba-form-10734",
+            storageBucket: "nba-form-10734.firebasestorage.app",
+            messagingSenderId: "100951676893",
+            appId: "1:100951676893:web:8dd8708a956b722279c834"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const dbRef = ref(db, 'nbaForm');
+
+        // ── TABLE CONFIGURATIONS FOR SAVING/LOADING ─────────────────────────────────
+        const dynamicTableConfigs = [
+            { id: 'membershipTable', type: 'plain', cols: 4 },
+            { id: 'res_caym1', type: 'year', cols: 6 },
+            { id: 'res_caym2', type: 'year', cols: 6 },
+            { id: 'res_caym3', type: 'year', cols: 6 },
+            { id: 'participation_body', type: 'participation' },
+            { id: 'moocTable', type: 'plain', cols: 5 },
+            { id: 'fdp_caym1', type: 'year', cols: 6 },
+            { id: 'fdp_caym2', type: 'year', cols: 6 },
+            { id: 'fdp_caym3', type: 'year', cols: 6 },
+            { id: 'proj_caym1', type: 'year', cols: 6 },
+            { id: 'proj_caym2', type: 'year', cols: 6 },
+            { id: 'proj_caym3', type: 'year', cols: 6 },
+            { id: 'industryCollabTable', type: 'plain', cols: 6 },
+            { id: 'src_caym1', type: 'project', class: 'amt-caym1', fn: 'calculateSRTotal' },
+            { id: 'src_caym2', type: 'project', class: 'amt-caym2', fn: 'calculateSRTotal' },
+            { id: 'src_caym3', type: 'project', class: 'amt-caym3', fn: 'calculateSRTotal' },
+            { id: 'con_caym1', type: 'project', class: 'amt-con-1', fn: 'calculateConTotal' },
+            { id: 'con_caym2', type: 'project', class: 'amt-con-2', fn: 'calculateConTotal' },
+            { id: 'con_caym3', type: 'project', class: 'amt-con-3', fn: 'calculateConTotal' },
+            { id: 'seed_caym1', type: 'seed', yr: 1 },
+            { id: 'seed_caym2', type: 'seed', yr: 2 },
+            { id: 'seed_caym3', type: 'seed', yr: 3 }
+        ];
+
+        let isLoadingFromDB = false;
+        let saveTimeout;
+
+        // ── FIREBASE AUTO-SAVE & AUTO-LOAD (STRUCTURED JSON) ────────────────────────
+        window.triggerAutoSave = function () {
+            if (isLoadingFromDB) return;
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                set(dbRef, captureFormState());
+            }, 800);
+        };
+
+        function captureFormState() {
+            const state = { dynamicData: {}, staticData: {} };
+
+            // 1. Dynamic Tables Data
+            dynamicTableConfigs.forEach(cfg => {
+                let tbody = document.getElementById(cfg.id);
+                if (!tbody) tbody = document.querySelector(`#${cfg.id} tbody`);
+                if (!tbody) return;
+
+                let rowsData = [];
+                Array.from(tbody.rows).forEach(r => {
+                    // Ignore headers, summaries, and placeholders
+                    if (!r.classList.contains('year-header') && !r.classList.contains('summary-row') && !/^\.+$/.test(r.cells[0]?.textContent.trim())) {
+                        let rowVals = [];
+                        r.querySelectorAll('input').forEach(inp => {
+                            rowVals.push(inp.value);
+                            inp.dataset.saved = "true"; // Mark as handled
+                        });
+                        rowsData.push(rowVals);
+                    }
+                });
+                state.dynamicData[cfg.id] = rowsData;
+            });
+
+            // 2. Static Inputs (standalone/totals NOT in dynamic tbodies)
+            let staticIdx = 0;
+            document.querySelectorAll('input').forEach(inp => {
+                if (inp.dataset.saved === "true") {
+                    delete inp.dataset.saved; // Cleanup inline
+                } else {
+                    if (inp.id) {
+                        state.staticData[inp.id] = inp.value;
+                    } else {
+                        state.staticData['static_input_' + staticIdx] = inp.value;
+                        staticIdx++;
+                    }
+                }
+            });
+
+            return state;
+        }
+
+        window.loadData = function (state) {
+            if (!state) return;
+            isLoadingFromDB = true;
+
+            // 1. Restore Dynamic Tables
+            if (state.dynamicData) {
+                dynamicTableConfigs.forEach(cfg => {
+                    let tbody = document.getElementById(cfg.id);
+                    if (!tbody) tbody = document.querySelector(`#${cfg.id} tbody`);
+                    if (!tbody) return;
+
+                    let rowsData = state.dynamicData[cfg.id] || [];
+                    let requiredCount = Math.max(1, rowsData.length); // Keep at least 1 empty row minimum
+
+                    // Remove existing user data rows, keep headers/summaries
+                    Array.from(tbody.rows).forEach(r => {
+                        if (!r.classList.contains('year-header') && !r.classList.contains('summary-row')) {
+                            r.remove();
+                        }
+                    });
+
+                    // Generate accurate HTML row structures exactly matching the table type
+                    for (let i = 0; i < requiredCount; i++) {
+                        if (cfg.type === 'plain') window.addRow(cfg.id, cfg.cols, true);
+                        else if (cfg.type === 'year') window.addYearRow(cfg.id, cfg.cols, true);
+                        else if (cfg.type === 'participation') window.addParticipationRow(true);
+                        else if (cfg.type === 'project') {
+                            if (cfg.id.startsWith('con')) window.addConRow(cfg.id, cfg.class, true);
+                            else window.addProjectRow(cfg.id, cfg.class, cfg.fn, true);
+                        }
+                        else if (cfg.type === 'seed') window.addSeedRow(cfg.id, cfg.yr, true);
+                    }
+
+                    // Fill values into generated rows
+                    let dataRows = Array.from(tbody.rows).filter(r =>
+                        !r.classList.contains('year-header') &&
+                        !r.classList.contains('summary-row') &&
+                        !/^\.+$/.test(r.cells[0]?.textContent.trim())
+                    );
+
+                    rowsData.forEach((rowData, rIdx) => {
+                        if (dataRows[rIdx]) {
+                            let inps = dataRows[rIdx].querySelectorAll('input');
+                            rowData.forEach((val, cIdx) => {
+                                if (inps[cIdx]) inps[cIdx].value = val;
+                            });
+                        }
+                    });
+                });
+            }
+
+            // 2. Restore Static Inputs
+            if (state.staticData) {
+                // Build a Set of inputs strictly belonging to dynamic sections to safely ignore them 
+                let dynamicInputs = new Set();
+                dynamicTableConfigs.forEach(cfg => {
+                    let tbody = document.getElementById(cfg.id);
+                    if (!tbody) tbody = document.querySelector(`#${cfg.id} tbody`);
+                    if (tbody) tbody.querySelectorAll('input').forEach(inp => dynamicInputs.add(inp));
+                });
+
+                let staticIdx = 0;
+                document.querySelectorAll('input').forEach(inp => {
+                    if (!dynamicInputs.has(inp)) {
+                        if (inp.id && state.staticData[inp.id] !== undefined) {
+                            inp.value = state.staticData[inp.id];
+                        } else if (!inp.id && state.staticData['static_input_' + staticIdx] !== undefined) {
+                            inp.value = state.staticData['static_input_' + staticIdx];
+                            staticIdx++;
+                        } else if (!inp.id) {
+                            staticIdx++; // Still increment index to maintain alignment
+                        }
+                    }
+                });
+            }
+
+            // Lock values by running active calculations visually
+            window.calculateAP();
+            window.calculateSRTotal();
+            window.calculateConTotal();
+            window.calculateSeedTotal();
+
+            // Give a slight delay before unlocking to ensure calculations don't trigger recursive saves
+            setTimeout(() => {
+                isLoadingFromDB = false;
+            }, 100);
+        };
+
+        window.resetData = function () {
+            if (confirm("Are you sure you want to completely clear this form across ALL users?")) {
+                remove(dbRef).then(() => {
+                    window.location.reload();
+                }).catch(err => {
+                    console.error("Firebase Remove Error:", err);
+                    alert("Error resetting data. Check console limits or permissions.");
+                });
+            }
+        };
+
+        // Watch Firebase for Live Real-time Sync
+        onValue(dbRef, (snapshot) => {
+            if (!snapshot.exists()) return;
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return; // Smooth typing
+
+            const data = snapshot.val();
+            if (data && (data.dynamicData || data.staticData)) {
+                window.loadData(data);
+            }
+        });
+
+        // Capture global typing seamlessly
+        document.addEventListener('input', (e) => {
+            if (e.target.tagName === 'INPUT') window.triggerAutoSave();
+        });
+
+        // ── DYNAMIC ROWS (ADDING & REMOVING) ─────────────────────────────────────────
+        function getRemoveBtn() {
+            return ` <button class="remove-btn" onclick="removeRow(this)" title="Remove row" type="button" aria-label="Remove Row">&times;</button>`;
+        }
+
+        window.removeRow = function (btn) {
+            let tr = btn.closest('tr');
+            let tbody = tr.parentElement;
+            tr.remove();
+            updateSerialNumbers(tbody);
+            window.calculateAP();
+            window.calculateSRTotal();
+            window.calculateConTotal();
+            window.calculateSeedTotal();
+            window.triggerAutoSave();
+        };
+
+        function updateSerialNumbers(tbody) {
+            let sn = 1;
+            Array.from(tbody.rows).forEach((r) => {
+                if (!r.classList.contains('year-header') && !r.classList.contains('summary-row') && !/^\.+$/.test(r.cells[0]?.textContent?.trim() || '')) {
+                    // Only secondary sub-rows get delete capability visually
+                    let btn = sn > 1 ? getRemoveBtn() : '';
+                    r.cells[0].innerHTML = sn + btn;
+                    r.cells[0].className = 'center';
+                    sn++;
+                }
+            });
+        }
+
+        function removePlaceholder(tbody) {
+            Array.from(tbody.rows).forEach(function (r) {
+                let firstCell = r.cells[0];
+                if (firstCell && /^\.+$/.test(firstCell.textContent.trim())) {
+                    r.parentNode.removeChild(r);
+                }
+            });
+        }
+
+        window.addRow = function (tableId, cols, noSave) {
+            let tbody = document.getElementById(tableId);
+            if (tbody.tagName !== 'TBODY') tbody = tbody.querySelector('tbody');
+            removePlaceholder(tbody);
+            let row = tbody.insertRow();
+            row.insertCell(0).className = 'center';
+            for (let i = 1; i < cols; i++) row.insertCell(i).innerHTML = '<input type="text">';
+            updateSerialNumbers(tbody);
+            if (!noSave) window.triggerAutoSave();
+        };
+
+        window.addYearRow = function (tbodyId, totalCols, noSave) {
+            let tbody = document.getElementById(tbodyId);
+            removePlaceholder(tbody);
+            let row = tbody.insertRow();
+            row.insertCell(0).className = 'center';
+            for (let i = 1; i < totalCols; i++) row.insertCell(i).innerHTML = '<input type="text">';
+            updateSerialNumbers(tbody);
+            if (!noSave) window.triggerAutoSave();
+        };
+
+        window.addParticipationRow = function (noSave) {
+            let tbody = document.getElementById('participation_body');
+            removePlaceholder(tbody);
+            let row = tbody.insertRow();
+            row.insertCell(0).className = 'center';
+            row.insertCell(1).innerHTML = '<input type="text">';
+            row.insertCell(2).innerHTML = '<input type="number" class="pts1" oninput="calculateAP()">';
+            row.insertCell(3).innerHTML = '<input type="number" class="pts2" oninput="calculateAP()">';
+            row.insertCell(4).innerHTML = '<input type="number" class="pts3" oninput="calculateAP()">';
+            updateSerialNumbers(tbody);
+            if (!noSave) window.triggerAutoSave();
+        };
+
+        window.addProjectRow = function (tbodyId, amtClass, calcFn, noSave) {
+            let tbody = document.getElementById(tbodyId);
+            removePlaceholder(tbody);
+            let row = tbody.insertRow();
+            row.insertCell(0).className = 'center';
+            for (let i = 1; i < 7; i++) row.insertCell(i).innerHTML = '<input type="text">';
+            row.insertCell(7).innerHTML = `<input type="number" step="0.01" class="${amtClass}" oninput="${calcFn}()">`;
+            updateSerialNumbers(tbody);
+            if (!noSave) window.triggerAutoSave();
+        };
+
+        window.addConRow = function (tbodyId, amtClass, noSave) {
+            let tbody = document.getElementById(tbodyId);
+            removePlaceholder(tbody);
+            let row = tbody.insertRow();
+            row.insertCell(0).className = 'center';
+            for (let i = 1; i < 7; i++) row.insertCell(i).innerHTML = '<input type="text">';
+            row.insertCell(7).innerHTML = `<input type="number" step="0.01" class="${amtClass}" oninput="calculateConTotal()">`;
+            updateSerialNumbers(tbody);
+            if (!noSave) window.triggerAutoSave();
+        };
+
+        window.addSeedRow = function (tbodyId, yr, noSave) {
+            let tbody = document.getElementById(tbodyId);
+            removePlaceholder(tbody);
+            let row = tbody.insertRow();
+            row.insertCell(0).className = 'center';
+            row.insertCell(1).innerHTML = '<input type="text">';
+            row.insertCell(2).innerHTML = '<input type="text">';
+            row.insertCell(3).innerHTML = '<input type="text">';
+            row.insertCell(4).innerHTML = `<input type="number" step="0.01" class="seed-amt-${yr}" oninput="calculateSeedTotal()">`;
+            row.insertCell(5).innerHTML = `<input type="number" step="0.01" class="seed-util-${yr}" oninput="calculateSeedTotal()">`;
+            row.insertCell(6).innerHTML = '<input type="text">';
+            updateSerialNumbers(tbody);
+            if (!noSave) window.triggerAutoSave();
+        };
+
+        // ── FORMULA CALCULATIONS ─────────────────────────────────────────────────────
+        window.calculateAP = function () {
+            for (let y = 1; y <= 3; y++) {
+                let pts = document.querySelectorAll('.pts' + y);
+                let sum = 0;
+                pts.forEach(i => sum += (parseFloat(i.value) || 0));
+                let sumField = document.getElementById('sum' + y);
+                if (sumField) sumField.value = sum;
+
+                let rfField = document.getElementById('rf' + y);
+                let rf = rfField ? (parseFloat(rfField.value) || 0) : 0;
+                let ap = rf > 0 ? Math.min(2 * (sum / (0.5 * rf)), 10) : 0;
+                let apField = document.getElementById('ap' + y);
+                if (apField) apField.value = ap.toFixed(2);
+            }
+            let ap1 = parseFloat(document.getElementById('ap1')?.value) || 0;
+            let ap2 = parseFloat(document.getElementById('ap2')?.value) || 0;
+            let ap3 = parseFloat(document.getElementById('ap3')?.value) || 0;
+            let avgEl = document.getElementById('avg_ap');
+            if (avgEl) avgEl.innerText = Math.min((ap1 + ap2 + ap3) / 3, 10).toFixed(2);
+
+            window.triggerAutoSave();
+        };
+
+        window.calculateSRTotal = function () {
+            let grand = 0;
+            ['caym1', 'caym2', 'caym3'].forEach(yr => {
+                let sum = 0;
+                document.querySelectorAll('.amt-' + yr).forEach(i => sum += parseFloat(i.value) || 0);
+                let sumField = document.getElementById('sum_' + yr);
+                if (sumField) sumField.value = sum.toFixed(2);
+                grand += sum;
+            });
+            let grandEl = document.getElementById('sr_grand_total');
+            if (grandEl) grandEl.value = grand.toFixed(2);
+
+            window.triggerAutoSave();
+        };
+
+        window.calculateConTotal = function () {
+            let grand = 0;
+            [1, 2, 3].forEach(y => {
+                let sum = 0;
+                document.querySelectorAll('.amt-con-' + y).forEach(i => sum += parseFloat(i.value) || 0);
+                let sumField = document.getElementById('sum_con_' + y);
+                if (sumField) sumField.value = sum.toFixed(2);
+                grand += sum;
+            });
+            let grandEl = document.getElementById('con_grand_total');
+            if (grandEl) grandEl.value = grand.toFixed(2);
+
+            window.triggerAutoSave();
+        };
+
+        window.calculateSeedTotal = function () {
+            let grand = 0;
+            [1, 2, 3].forEach(y => {
+                let sum = 0;
+                document.querySelectorAll('.seed-amt-' + y).forEach(i => sum += parseFloat(i.value) || 0);
+                let sumField = document.getElementById('seed_sum_amt_' + y);
+                if (sumField) sumField.value = sum.toFixed(2);
+                grand += sum;
+            });
+            let grandEl = document.getElementById('seed_grand_total');
+            if (grandEl) grandEl.value = grand.toFixed(2);
+
+            window.triggerAutoSave();
+        };
+
+        // ── NATIVE PDF RENDER BINDING ───────────────────────────────────────────────
+        function convertInputsToText() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                if (input.dataset.printConverted === 'true') return;
+                const span = document.createElement('span');
+                span.className = 'print-value';
+                span.innerText = input.value || '';
+                span.style.textAlign = window.getComputedStyle(input).textAlign || 'left';
+                if (input.classList.contains('center')) span.style.textAlign = 'center';
+                input.parentNode.insertBefore(span, input);
+                input.style.display = 'none';
+                input.dataset.printConverted = 'true';
+            });
+        }
+
+        function restorePDFInputs() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                if (input.dataset.printConverted !== 'true') return;
+                input.style.display = '';
+                delete input.dataset.printConverted;
+                const span = input.previousElementSibling;
+                if (span && span.classList.contains('print-value')) span.remove();
+            });
+        }
+
+        window.addEventListener('beforeprint', convertInputsToText);
+        window.addEventListener('afterprint', restorePDFInputs);
+
+        window.downloadPDF = function () {
+            window.print();
+        };
+    </script>
+
+
+</body>
+
+</html>
